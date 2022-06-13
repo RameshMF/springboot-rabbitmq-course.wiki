@@ -45,11 +45,11 @@ public class RabbitMQConfig {
                 .with(routingKey);
     }
 
-    @Bean
-    public AmqpTemplate amqpTemplate(ConnectionFactory connectionFactory){
-        RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
-        return rabbitTemplate;
-    }
+//    @Bean
+//    public AmqpTemplate amqpTemplate(ConnectionFactory connectionFactory){
+//        RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
+//        return rabbitTemplate;
+//    }
 }
 ```
 # application.properties file
