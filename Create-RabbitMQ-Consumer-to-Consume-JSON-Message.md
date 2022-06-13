@@ -23,3 +23,5 @@ Make sure to use the javaguides_json queue:
 ```
  @RabbitListener(queues = "${rabbitmq.queue.json.name}")
 ```
+# Run spring boot application to test
+# Show logs for producer and consumer
