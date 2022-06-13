@@ -52,6 +52,8 @@ public class RabbitMQConfig {
 //    }
 }
 ```
+Note that Spring Boot AMQP provides a default RabbitTemplate so you don't create it. But for JSON serialize and deserialize, we need to create RabbitTemplate to pass the message converter.
+
 # application.properties file
 ```
 rabbitmq.queue.name=javaguides
