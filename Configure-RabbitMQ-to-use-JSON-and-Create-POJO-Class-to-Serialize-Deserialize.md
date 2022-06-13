@@ -1,5 +1,9 @@
 In this lecture, we will configure RabbitMQ to Serialize/Deserialize Java object. Also, we will create a simple POJO Class to Serialize/Deserialize.
 
+We will create a separate queue to store JSON messages.
+
+Now total we have two queues.
+
 # Change RabbitMQConfig class
 
 imports
@@ -9,6 +13,28 @@ import org.springframework.amqp.support.converter.MessageConverter;
 ```
 Json configuration
 ```
+
+    @Value("${rabbitmq.queue.json.name}")
+    private String jsonQueue;
+
+    @Value("${rabbitmq.json.routing.key}")
+    private String routingKeyJson;
+
+    // queue to store json messages
+    @Bean
+    public Queue jsonQueue(){
+        return new Queue(jsonQueue);
+    }
+
+    // binding between exchange and routing key for javaguides_json queue
+    @Bean
+    public Binding bindingJson(){
+        return BindingBuilder
+                .bind(jsonQueue())
+                .to(topicExchange())
+                .with(routingKeyJson);
+    }
+
     @Bean
     public MessageConverter messageConverter(){
         return new Jackson2JsonMessageConverter();
@@ -20,6 +46,12 @@ Json configuration
         rabbitTemplate.setMessageConverter(messageConverter());
         return rabbitTemplate;
     }
+```
+# application.properties
+Add below two properties to the application.properties file
+```
+rabbitmq.queue.json.name=javaguides_json
+rabbitmq.json.routing.key=javaguides_json_routing_key
 ```
 Complete code:
 ```java
@@ -40,15 +72,27 @@ public class RabbitMQConfig {
     @Value("${rabbitmq.queue.name}")
     private String queue;
 
+    @Value("${rabbitmq.queue.json.name}")
+    private String jsonQueue;
+
     @Value("${rabbitmq.exchange.name}")
     private String exchange;
 
     @Value("${rabbitmq.routing.key}")
     private String routingKey;
 
+    @Value("${rabbitmq.json.routing.key}")
+    private String routingKeyJson;
+
     @Bean
     public Queue queue(){
         return new Queue(queue);
+    }
+
+    // queue to store json messages
+    @Bean
+    public Queue jsonQueue(){
+        return new Queue(jsonQueue);
     }
 
     @Bean
@@ -56,12 +100,22 @@ public class RabbitMQConfig {
         return new TopicExchange(exchange);
     }
 
+    // binding between exchange and routing key for javaguides queue
     @Bean
     public Binding binding(){
         return BindingBuilder
                 .bind(queue())
                 .to(topicExchange())
                 .with(routingKey);
+    }
+
+    // binding between exchange and routing key for javaguides_json queue
+    @Bean
+    public Binding bindingJson(){
+        return BindingBuilder
+                .bind(jsonQueue())
+                .to(topicExchange())
+                .with(routingKeyJson);
     }
 
     @Bean
@@ -76,6 +130,7 @@ public class RabbitMQConfig {
         return rabbitTemplate;
     }
 }
+
 ```
 # User
 ```java
