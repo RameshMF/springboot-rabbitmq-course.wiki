@@ -20,3 +20,6 @@ public class RabbitMQConsumer {
 }
 
 ```
+We configure consumers using the @RabbitListener annotation. The only argument passed here is the queues' name. Consumers are not aware here of exchanges or routing keys.
+
+RabbitListener will trigger a logic inside Spring to find a converter from JSON to that specific class. 
