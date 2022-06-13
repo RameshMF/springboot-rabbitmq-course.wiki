@@ -1,4 +1,11 @@
 # Create RabbitMQProducer.java
+
+* RabbitTemplate is used to convert and send a message using RabbitMQ. It is a helper class, as many other Template classes existing in Spring (such as JdbcTemplate, KafkaTemplate etc)
+
+* Note that Spring Boot AMQP provides a default RabbitTemplate so you don't create it.
+
+
+
 ```java
 package net.javaguides.springbootrabbitmqpoc.publisher;
 
