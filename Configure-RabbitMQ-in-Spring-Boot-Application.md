@@ -4,6 +4,11 @@ First, create all the packages
 - consumer
 - controller
 
+# Connecting to Our Rabbitmq Broker
+
+We'll use Spring Boot's auto-configuration to create our ConnectionFactory, RabbitTemplate, and RabbitAdmin beans. As a result, we get a connection to our RabbitMQ broker on port 5672 using the default username and password of “guest”. 
+
+
 # RabbitMQConfig.java
 ```java
 package net.javaguides.springbootrabbitmqpoc.config;
